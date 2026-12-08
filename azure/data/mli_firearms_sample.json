@@ -1,0 +1,42 @@
+[
+  {
+    "firm_id": "F001",
+    "year": 2020,
+    "firm_type": "Public",
+    "state": "Uttarakhand",
+    "incentive_cr": 17.35,
+    "output_units": 15443
+  },
+  {
+    "firm_id": "F001",
+    "year": 2021,
+    "firm_type": "Public",
+    "state": "Uttarakhand",
+    "incentive_cr": 25.8,
+    "output_units": 16693
+  },
+  {
+    "firm_id": "F001",
+    "year": 2022,
+    "firm_type": "Public",
+    "state": "Uttarakhand",
+    "incentive_cr": 27.31,
+    "output_units": 20136
+  },
+  {
+    "firm_id": "F001",
+    "year": 2023,
+    "firm_type": "Public",
+    "state": "Uttarakhand",
+    "incentive_cr": 15.6,
+    "output_units": 23294
+  },
+  {
+    "firm_id": "F001",
+    "year": 2024,
+    "firm_type": "Public",
+    "state": "Uttarakhand",
+    "incentive_cr": 22.8,
+    "output_units": 19774
+  }
+]

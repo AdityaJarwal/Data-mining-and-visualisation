@@ -1,0 +1,37 @@
+[
+  {
+    "record_id": "SM-2021-0001",
+    "year": 2021,
+    "border_sector": "Northern",
+    "commodity": "Arms",
+    "est_value_cr": 1.49
+  },
+  {
+    "record_id": "SM-2022-0002",
+    "year": 2022,
+    "border_sector": "Northern",
+    "commodity": "Arms",
+    "est_value_cr": 0.44
+  },
+  {
+    "record_id": "SM-2024-0003",
+    "year": 2024,
+    "border_sector": "Western",
+    "commodity": "Arms",
+    "est_value_cr": 4.51
+  },
+  {
+    "record_id": "SM-2023-0004",
+    "year": 2023,
+    "border_sector": "Northern",
+    "commodity": "Narcotics",
+    "est_value_cr": 3.94
+  },
+  {
+    "record_id": "SM-2024-0005",
+    "year": 2024,
+    "border_sector": "Eastern",
+    "commodity": "Dual-use",
+    "est_value_cr": 1.24
+  }
+]

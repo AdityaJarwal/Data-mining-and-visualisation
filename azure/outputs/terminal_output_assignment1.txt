@@ -1,0 +1,124 @@
+Dataset: 720 rows, 13 columns | saved to data/mli_firearms.csv
+Missing values before imputation:
+ firm_id              0
+year                 0
+firm_type            0
+state                0
+incentive_cr        29
+investment_cr        0
+capacity_units       0
+workforce            0
+rnd_cr              36
+output_units         0
+defect_rate_pct     22
+compliance_score     0
+quality_risk         0
+Missing values after imputation: 0
+Z-score outliers (|z| > 3) in output_units: 4
+Tukey IQR outliers in output_units: 3
+Equal-width bins of output_units:
+ Medium       375
+Low          330
+High          12
+Very high      3
+Min-Max normalised incentive: min = 0.0  max = 1.0
+Supervised discretisation (quantile, 3 levels 0=low,1=mid,2=high):
+ 0    240
+1    240
+2    240
+
+REGRESSION (Random Forest, forecast output_units): test R2 = 0.9515, RMSE = 1450.5 units
+5-fold cross-validated R2: mean = 0.8802, std = 0.0753
+Top regression features:
+  capacity_units: 0.494
+  workforce: 0.343
+  incentive_cr: 0.129
+  investment_cr: 0.013
+  year: 0.010
+
+CLASSIFIER (leakage-free pipeline: imputer + scaler + Random Forest):
+  test accuracy = 0.9074, precision (macro) = 0.9074, recall (macro) = 0.9074, F1 (macro) = 0.9065
+  Confusion matrix (rows=true, cols=pred; High, Low, Mid):
+ [[68  0  4]
+ [ 0 69  3]
+ [ 9  4 59]]
+  Top classifier features:
+    incentive_cr: 0.279
+    capacity_units: 0.271
+    workforce: 0.161
+    investment_cr: 0.101
+    rnd_cr: 0.080
+
+PCA explained variance ratio: [0.533 0.166 0.092 0.077 0.059 0.053 0.014 0.005]
+Cumulative variance, first 2 PCs: 0.699
+k-Means cluster sizes: [198 289 233]
+Cluster profiles (mean incentive, output, defect rate):
+          incentive_cr  output_units  defect_rate_pct
+cluster                                             
+0                26.7       18442.4              2.2
+1                 8.0        4449.3              3.2
+2                19.1       15878.7              3.6
+
+OLAP roll-up by year:
+       firms  total_output  total_incentive_cr  mean_defect_pct
+year                                                          
+2020    120       1134834              1248.1              3.1
+2021    120       1247911              1704.2              3.1
+2022    120       1419399              2000.8              3.0
+2023    120       1541458              2253.6              3.1
+2024    120       1586775              2286.0              3.1
+2025    120       1706794              2553.9              2.8
+
+Drill-down, 2025 by firm type (output, incentive Rs cr):
+            output  incentive_cr
+firm_type                      
+MSME       242197         476.7
+Private    947374        1385.7
+Public     517223         691.5
+
+Total output 2020-2025: 8,637,171 units | total incentive: Rs 12046.5 crore
+Output 2020 vs 2025: 1,134,834 -> 1,706,794 units
+
+ANOVA H0: mean output is equal across Public / Private / MSME. F = 1061.17, p = 5.306e-215 -> reject H0: mean output differs by firm type.
+Mean output by firm type (units):
+ firm_type
+MSME        4430.0
+Private    16416.0
+Public     18288.0
+
+k-NN + REGRESSION IMPUTATION (demo on a copy, 5% fresh gaps): 108 missing values
+  k-NN (k=5) incentive mean, with gaps vs imputed: 16.74 -> 16.74
+  Regression (IterativeImputer) incentive mean, with gaps vs imputed: 16.74 -> 16.74
+  Missing values left after k-NN: 0 | after regression: 0
+
+CHI-SQUARE test of independence (firm_type x output_class):
+output_class  High  Low  Mid
+firm_type                   
+MSME             0  240   48
+Private        140    0  148
+Public         100    0   44
+  chi2 = 585.00, dof = 4, p = 2.732e-125 -> reject independence: the two fields carry overlapping information.
+
+OLAP SLICE (year=2025, firm_type=Private): total output = 947,374 units
+OLAP DICE (years 2023-2025, firm types Private/Public) — total output by year:
+ year
+2023    1314936
+2024    1324093
+2025    1464597
+OLAP PIVOT (total output, rows=year, columns=firm_type):
+ firm_type    MSME  Private  Public
+year                              
+2020       178603   622361  333870
+2021       173841   689852  384218
+2022       192034   787976  439389
+2023       226522   816854  498082
+2024       262682   863373  460720
+2025       242197   947374  517223
+
+JSON sample: 5 records written to data/mli_firearms_sample.json and read back; keys per record: ['firm_id', 'firm_type', 'incentive_cr', 'output_units', 'state', 'year']
+
+SCHEMA INTEGRATION: firm registry had 121 rows (firm F001 entered twice, with a conflicting licence/state); after dropping the duplicate: 120 rows
+  Merged dataset shape: (720, 20) (was (720, 18)); rows lost: 0; licence matched for all firms: True
+
+Figures saved: a1_heatmap.png, a1_distributions.png, a1_actual_vs_pred.png, a1_dashboard.png
+DONE — Assignment 1 complete.
