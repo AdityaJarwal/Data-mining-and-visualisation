@@ -60,8 +60,9 @@ Both programs were run on Azure Machine Learning Studio
 ([ml.azure.com](https://ml.azure.com)) on 7 December 2026, and the outputs
 below reproduced the report numbers exactly. The updated scripts (with the
 eight additional Section 3 techniques) were re-run on the same workspace
-and compute on 8 December 2026, and the files in `azure/` are the actual
-files downloaded from that run (not a verification run on another machine):
+and compute on 8 December 2026, and the terminal logs in `azure/outputs/`
+are the actual files downloaded from that run (not a verification run on
+another machine):
 
 1. Sign up at [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students)
    (Azure for Students, $100 credit) and sign in at `ml.azure.com`.
@@ -103,24 +104,19 @@ Slice/Dice/Pivot, the JSON samples and the schema-integration merges.
 
 ## Azure work in this repo (`azure/`)
 
-Everything from the Azure run is kept in `azure/`, so the repo shows the
-full Azure workflow, not just the code:
+The `azure/` folder now holds only the terminal logs from the Azure run,
+so the repo shows the Azure workflow without duplicating files:
 
-- `azure/notebooks/` — the two programs exactly as uploaded to Azure ML
-  Studio → Notebooks → `Users/adityajarwal14`
-  (`assignment1_mli_firearms.py`, `assignment2_arms_smuggling.py`)
 - `azure/outputs/` — the full console output of both programs
   (`terminal_output_assignment1.txt`, `terminal_output_assignment2.txt`).
   These are the actual terminal logs saved on the Azure compute instance
-  on 8 December 2026.
-- `azure/data/` — the datasets as generated on Azure on 8 December 2026
-  (`mli_firearms.csv`, `arms_smuggling.csv`, plus the 5-record JSON samples)
-- `azure/figures/` — the charts as generated on Azure on 8 December 2026
-  (heatmaps, distributions incl. box plots, actual-vs-predicted, confusion
-  matrix, both dashboards)
+  on 8 December 2026 (workspace `Dmv-workspace`, compute `dmv-compute`).
 
-The files in `azure/` are the actual files downloaded from the Azure run
-on 8 December 2026 (workspace `Dmv-workspace`, compute `dmv-compute`).
+The programs, datasets and figures from that run live at the repo root in
+`code/`, `data/` and `figures/` — the old duplicate copies under
+`azure/notebooks/`, `azure/data/` and `azure/figures/` were removed, since
+they were byte-identical to the root files.
+
 The code is seeded (`np.random.seed(12413050)`), so a run on any machine
 reproduces the same datasets and numbers.
 
